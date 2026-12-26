@@ -45,7 +45,7 @@ spec:
         - containerPort: 5672
         envFrom:
         - secretRef:
-            name: mysql
+            name: rabbitmq
 ---
 apiVersion: v1
 kind: Service
