@@ -50,15 +50,16 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: mysql
+  name: rabbitmq
+  namespace: roboshop
   labels:
     project: roboshop
-    component: mysql
+    component: rabbitmq
     tier: db
 spec:
   selector:
     project: roboshop
-    component: mysql
+    component: rabbitmq
     tier: db
   ports:
   - protocol: TCP
