@@ -5,9 +5,11 @@ metadata:
   namespace: roboshop
 type: opaque
 data:
-  #MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQ=="
   # use mysql -u root -p"$MYSQL_ROOT_PASSWORD" to connect from container
+  #MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQ=="
+  # can connect to mysql without credentials from container
   MYSQL_ALLOW_EMPTY_PASSWORD: "eWVz"
+  
 ---
 apiVersion: apps/v1
 kind: Deployment
