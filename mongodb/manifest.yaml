@@ -30,7 +30,7 @@ spec:
             memory: "128Mi"
           limits:
             cpu: "75m"
-            memory: "150Mi"
+            memory: "256Mi"
         ports:
         - containerPort: 27017
 ---
