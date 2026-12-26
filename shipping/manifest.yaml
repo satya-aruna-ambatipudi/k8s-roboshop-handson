@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shipping
+  namespace: roboshop
+data:
+  CART_ENDPOINT: cart:8080
+  DB_HOST: mysql
+  DB_USER: shipping
+  DB_PASSWORD: RoboShop@1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: shipping
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      component: shipping
+      tier: backend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: shipping
+        tier: backend
+    spec:
+      containers:
+      - name: shipping
+        image: satyaaruna/shipping:1.0.0
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "75m"
+            memory: "256Mi"
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: shipping
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipping
+  labels:        
+    project: roboshop
+    component: shipping
+    tier: backend
+spec:
+  selector:
+    project: roboshop
+    component: shipping
+    tier: backend  
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080    
