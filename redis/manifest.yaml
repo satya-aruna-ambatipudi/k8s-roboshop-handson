@@ -10,7 +10,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-  - matchLabels:
+    matchLabels:
       project: roboshop
       component: redis
       tier: db
@@ -51,6 +51,6 @@ spec:
   - protocol: TCP
     port: 6379
     targetPort: 6379
-    
+
     
 
