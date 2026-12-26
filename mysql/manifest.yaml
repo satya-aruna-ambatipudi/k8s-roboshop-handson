@@ -4,7 +4,7 @@ metadata:
   name: mysql
   namespace: roboshop
 type: opaque
-Data:
+data:
   MYSQL_ROOT_PASSWORD: "Um9ib3Nob3BAMQ=="
 ---
 apiVersion: apps/v1
